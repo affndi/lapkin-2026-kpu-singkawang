@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Evidence &amp; Penyusunan LKjIP 2026 &mdash; KPU Kota Singkawang</title>
+  <link rel="icon" type="image/png" href="logo-kpu.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261229y" />
+</head>
+<body>
+  <!-- PUBLIC LANDING VIEW (HALAMAN AWAL PORTAL PENGGANTI GOOGLE SITES) -->
+  <div id="landingView" class="landing-shell hidden">
+    <header class="landing-nav">
+      <div class="landing-nav-inner">
+        <a class="landing-brand" href="#beranda" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+          <img src="logo-kpu.png" alt="Logo KPU" />
+          <div class="landing-brand-text">
+            <strong>LAPKIN 2026</strong>
+            <span>KPU Kota Singkawang</span>
+          </div>
+        </a>
+
+        <nav class="landing-links" aria-label="Navigasi Beranda">
+          <a href="#alur-kerja">Alur Kerja</a>
+          <a href="#sumber-daya">Sumber Daya</a>
+          <a id="navLandingPk" href="#" target="_blank" rel="noopener noreferrer">Dokumen PK &amp; IKU</a>
+          <a id="navLandingDrive" href="#" target="_blank" rel="noopener noreferrer" class="hidden">Folder Drive</a>
+        </nav>
+
+        <div class="landing-auth-actions" id="landingAuthRight">
+          <button type="button" class="btn-ghost-nav" onclick="openAuthModal('REQUEST')">Minta Akses</button>
+          <button type="button" class="btn-pill-dark" onclick="openAuthModal('LOGIN')">Masuk Portal</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-main" id="beranda">
+      <div class="landing-announce">
+        <span id="landingAnnounceText"><strong>TA 2026:</strong> Segera input bukti dukung sekarang! Batas maksimal subbagian <strong>10 Jan 2027</strong> &bull; Verifikasi maksimal <strong>15 Jan 2027</strong></span>
+        <a href="#alur-kerja" class="landing-announce-cta">Lihat Alur &amp; Jadwal</a>
+      </div>
+
+      <section class="landing-hero">
+        <div>
+          <div class="hero-mode-pills">
+            <button type="button" class="hero-mode-btn active" id="heroModeEvidence" onclick="setHeroMode('EVIDENCE')">PORTAL EVIDENCE</button>
+            <button type="button" class="hero-mode-btn" id="heroModeLkijp" onclick="setHeroMode('LKJIP')">STANDAR LKJIP &amp; LHE</button>
+          </div>
+          <h1 class="hero-title">Portal Evidence &amp; <span class="hero-title-accent">Laporan Kinerja</span> 2026</h1>
+          <ul class="hero-bullets" id="heroBullets">
+            <li><span class="hero-bullet-icon">&#10003;</span><span>Pengumpulan bukti dukung 49 Indikator Kinerja PK 2026 terintegrasi langsung dengan folder Google Drive masing-masing subbagian.</span></li>
+            <li><span class="hero-bullet-icon">&#10003;</span><span>Unggah file dengan nama bebas dari komputer lalu lengkapi keterangan dokumen; sistem menamai ulang otomatis secara seragam.</span></li>
+            <li><span class="hero-bullet-icon">&#10003;</span><span>Kendali mutu berjenjang, perhitungan predikat capaian otomatis, serta pemenuhan rekomendasi LHE Inspektorat Utama.</span></li>
+          </ul>
+          <div class="hero-cta-row" id="heroCtaRow">
+            <button type="button" class="btn-pill-red" onclick="openAuthModal('LOGIN')">Masuk ke Portal</button>
+            <button type="button" class="btn-pill-dark" style="background:#fff;color:#111827;border-color:#d4d4dc;" onclick="openAuthModal('REQUEST')">Minta Akses Subbagian</button>
+          </div>
+        </div>
+
+        <div class="hero-showcase-frame">
+          <div class="hero-showcase-card">
+            <div class="showcase-top">
+              <div>
+                <strong style="font-size:14px;color:var(--ink-strong);">SAKIP KPU Kota Singkawang</strong>
+                <div class="muted">Rekapitulasi Indikator PK TA 2026</div>
+              </div>
+              <span class="badge b-ok">Target LHE: BB</span>
+            </div>
+
+            <div class="showcase-stat-pair">
+              <div class="showcase-stat-box">
+                <span class="num mono">49</span>
+                <span class="lbl">Indikator Kinerja (IK)</span>
+              </div>
+              <div class="showcase-stat-box">
+                <span class="num mono">4 + 1</span>
+                <span class="lbl">Subbagian &amp; Level Lembaga</span>
+              </div>
+            </div>
+
+            <div class="showcase-unit-list">
+              <div class="showcase-unit-row">
+                <span class="showcase-unit-left"><span class="folder-dot" style="background:#9e1c22;"></span>Rendatin</span>
+                <span class="badge b-muted mono">8 IK</span>
+              </div>
+              <div class="showcase-unit-row">
+                <span class="showcase-unit-left"><span class="folder-dot" style="background:#2b5b84;"></span>Teknis &amp; Hukum</span>
+                <span class="badge b-muted mono">6 IK</span>
+              </div>
+              <div class="showcase-unit-row">
+                <span class="showcase-unit-left"><span class="folder-dot" style="background:#d97706;"></span>KUL</span>
+                <span class="badge b-muted mono">20 IK</span>
+              </div>
+              <div class="showcase-unit-row">
+                <span class="showcase-unit-left"><span class="folder-dot" style="background:#16a34a;"></span>Parmas &amp; SDM</span>
+                <span class="badge b-muted mono">8 IK</span>
+              </div>
+              <div class="showcase-unit-row">
+                <span class="showcase-unit-left"><span class="folder-dot" style="background:#475569;"></span>Lembaga (Ketua)</span>
+                <span class="badge b-muted mono">7 IK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sumber-daya" class="landing-search-bar">
+        <div class="landing-filter-row">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;" id="landingFilterPills">
+            <button type="button" class="pill-tab active" onclick="setLandingFilter('ALL', this)">Semua Akses</button>
+            <button type="button" class="pill-tab" onclick="setLandingFilter('DOKUMEN', this)">Dokumen &amp; Drive</button>
+            <button type="button" class="pill-tab" onclick="setLandingFilter('PANDUAN', this)">Alur &amp; Jadwal</button>
+            <button type="button" class="pill-tab" onclick="setLandingFilter('UNIT', this)">Subbagian</button>
+          </div>
+          <div class="muted" id="landingStatusHint">Klik Masuk Portal di kanan atas untuk mulai mengunggah evidence.</div>
+        </div>
+      </section>
+
+      <section id="alur-kerja" class="landing-grid">
+        <div class="landing-res-card" data-lcat="DOKUMEN">
+          <div>
+            <span class="badge b-unit">Acuan Resmi</span>
+            <h3>Dokumen PK, IKU &amp; Pedoman 2026</h3>
+            <p>Unduh salinan Perjanjian Kinerja (PK 2026), Indikator Kinerja Utama, dan dokumen acuan resmi tiap subbagian di Google Drive.</p>
+          </div>
+          <a id="cardPkDrive" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="align-self:flex-start;">Buka Folder PK &amp; IKU &rarr;</a>
+        </div>
+
+        <div class="landing-res-card" data-lcat="DOKUMEN">
+          <div>
+            <span class="badge b-info">Penyimpanan</span>
+            <h3>Folder Drive Evidence LAPKIN 2026</h3>
+            <p>Penyimpanan terstruktur per subbagian. File yang diunggah melalui portal otomatis tersimpan pada subfolder unit masing-masing.</p>
+          </div>
+          <span id="cardDriveWrap"><button type="button" class="btn btn-sm" onclick="openAuthModal('LOGIN')">Masuk untuk Membuka Drive</button></span>
+        </div>
+
+        <div class="landing-res-card" data-lcat="PANDUAN">
+          <div>
+            <span class="badge b-ok">Alur 3 Langkah</span>
+            <h3>Unggah, Isi Capaian &amp; Verifikasi</h3>
+            <p>1) Unggah bukti dukung &amp; isi keterangan file, 2) Masukkan angka realisasi &amp; anggaran, 3) Lengkapi uraian faktor pendorong &amp; ajukan verifikasi.</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="align-self:flex-start;" onclick="handleLandingUnitClick()">Mulai Input Kinerja &rarr;</button>
+        </div>
+
+        <div class="landing-res-card" data-lcat="PANDUAN">
+          <div>
+            <span class="badge b-warn">Batas Maksimal</span>
+            <h3>Batas Maksimal Pelaporan 2026</h3>
+            <p id="landingDeadlineCardText">Segera lengkapi sekarang. Batas maksimal Subbagian: <strong>10 Jan 2027</strong> &bull; Verifikasi: <strong>15 Jan 2027</strong> &bull; Kirim ke KPU Provinsi: <strong>20 Jan 2027</strong>.</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="align-self:flex-start;" onclick="openAuthModal('REQUEST')">Minta Akses Operator</button>
+        </div>
+
+        <div class="landing-res-card" data-lcat="UNIT">
+          <div>
+            <span class="badge b-unit">Rendatin &bull; 8 IK</span>
+            <h3>Perencanaan, Data &amp; Informasi</h3>
+            <p>Mengampu perencanaan program, kerjasama lembaga, monev, e-Gov, PPID data pemilih, dan koordinasi daftar pemilih berkelanjutan.</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="align-self:flex-start;" onclick="handleLandingUnitClick('RENDATIN')">Buka Indikator Rendatin &rarr;</button>
+        </div>
+
+        <div class="landing-res-card" data-lcat="UNIT">
+          <div>
+            <span class="badge b-info">Teknis &amp; Hukum &bull; 6 IK</span>
+            <h3>Teknis Penyelenggaraan &amp; Hukum</h3>
+            <p>Mengampu penyajian produk hukum, penyuluhan hukum, penyelesaian sengketa, administrasi PAW DPRD, pengaduan, dan maturitas SPIP.</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="align-self:flex-start;" onclick="handleLandingUnitClick('TEKNIS')">Buka Indikator Teknis &rarr;</button>
+        </div>
+
+        <div class="landing-res-card" data-lcat="UNIT">
+          <div>
+            <span class="badge b-warn">KUL &bull; 20 IK</span>
+            <h3>Keuangan, Umum &amp; Logistik</h3>
+            <p>Mengampu pengelolaan logistik, perbendaharaan, SAI/PPK, IKPA, SAKTI, SIMAK-BMN, sarana prasarana, serta tindak lanjut BPK/APIP.</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="align-self:flex-start;" onclick="handleLandingUnitClick('KUL')">Buka Indikator KUL &rarr;</button>
+        </div>
+
+        <div class="landing-res-card" data-lcat="UNIT">
+          <div>
+            <span class="badge b-ok">Parmas &amp; SDM &bull; 8 IK</span>
+            <h3>Partisipasi Masyarakat &amp; SDM</h3>
+            <p>Mengampu PPID informasi publik, sosialisasi &amp; pendidikan pemilih kelompok rentan/pemula, kepegawaian, dan pengembangan kompetensi SDM.</p>
+          </div>
+          <button type="button" class="btn btn-sm" style="align-self:flex-start;" onclick="handleLandingUnitClick('SDM')">Buka Indikator SDM &rarr;</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-footer-inner">
+        <span><strong>Komisi Pemilihan Umum Kota Singkawang</strong> &mdash; Portal Koordinasi Evidence &amp; Penyusunan LKjIP TA 2026</span>
+        <span>Jika terkendala akses, hubungi Admin melalui pesan langsung.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- AUTH MODAL (TANPA DROPDOWN PILIHAN USER DEMI KEAMANAN) -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal" style="max-width:450px;padding:24px 26px;">
+      <div class="modal-header" style="margin-bottom:14px;">
+        <div class="ws-header" style="margin-bottom:0;border:none;box-shadow:none;padding:0;">
+          <div class="ws-logo"><img src="logo-kpu.png" alt="Logo KPU" /></div>
+          <div class="ws-meta">
+            <strong>KPU Kota Singkawang</strong>
+            <span>Portal LAPKIN &amp; LKjIP TA 2026</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('authModal')">Tutup</button>
+      </div>
+
+      <div class="seg-tabs">
+        <button type="button" class="seg-btn active" id="authTabLogin" onclick="switchAuthTab('LOGIN')">Masuk Portal</button>
+        <button type="button" class="seg-btn" id="authTabReq" onclick="switchAuthTab('REQUEST')">Minta Akses Baru</button>
+      </div>
+
+      <div id="authFeedback"></div>
+
+      <div id="authLoginBox">
+        <div class="form-row">
+          <label for="loginEmail">Email Gmail Terdaftar</label>
+          <input type="email" id="loginEmail" placeholder="Masukkan email Gmail Anda" autocomplete="email" />
+        </div>
+        <div class="form-row">
+          <label for="loginPin">PIN Akses</label>
+          <input type="password" id="loginPin" placeholder="Masukkan PIN Anda" onkeydown="if(event.key==='Enter') doLogin();" />
+        </div>
+        <div class="muted" style="margin-bottom:12px;">Operator baru dari Admin menggunakan PIN default <code class="mono">123456</code> pada login pertama.</div>
+        <button type="button" class="btn btn-primary" style="width:100%;" id="btnLoginSubmit" onclick="doLogin()">Masuk ke Portal</button>
+      </div>
+
+      <div id="authRequestBox" class="hidden">
+        <div class="form-row">
+          <label for="reqNama">Nama Lengkap</label>
+          <input type="text" id="reqNama" placeholder="Contoh: Budi Santoso" />
+        </div>
+        <div class="form-row">
+          <label for="reqEmail">Email Gmail Aktif</label>
+          <input type="email" id="reqEmail" placeholder="contoh@gmail.com" />
+        </div>
+        <div class="form-row">
+          <label for="reqUnit">Subbagian Pengampu</label>
+          <select id="reqUnit">
+            <option value="RENDATIN">RENDATIN (Perencanaan, Data &amp; Informasi)</option>
+            <option value="TEKNIS">TEKNIS (Teknis Penyelenggaraan Pemilu &amp; Hukum)</option>
+            <option value="KUL">KUL (Keuangan, Umum &amp; Logistik)</option>
+            <option value="SDM">SDM (Partisipasi, Hubungan Masyarakat &amp; SDM)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="reqPin">Buat PIN Pribadi (min. 4 karakter)</label>
+          <input type="password" id="reqPin" placeholder="Contoh: 482910" />
+        </div>
+        <div class="form-row">
+          <label for="reqKet">Jabatan / Keterangan (Opsional)</label>
+          <input type="text" id="reqKet" placeholder="Contoh: Operator Subbag KUL" />
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitPublicRequest()">Kirim Permintaan Akses</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="ws-header">
+          <div class="ws-logo"><img src="logo-kpu.png" alt="Logo KPU" /></div>
+          <div class="ws-meta">
+            <strong>LAPKIN 2026</strong>
+            <span>KPU Kota Singkawang</span>
+          </div>
+        </div>
+
+        <div class="sidebar-group">
+          <button type="button" class="nav-item" onclick="openLandingView()">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span>Beranda Portal</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard', this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Ringkasan</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" data-tab="input" onclick="switchTab('input', this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Input &amp; Evidence</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item hidden" id="navVerif" data-tab="verifikasi" onclick="switchTab('verifikasi', this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>Verifikasi Kinerja</span>
+            </span>
+            <span class="nav-count hidden" id="navVerifCount">0</span>
+          </button>
+          <button type="button" class="nav-item hidden" id="navLapkin" data-tab="lapkin" onclick="switchTab('lapkin', this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Bantu Isi Lapkin</span>
+            </span>
+          </button>
+          <button type="button" class="nav-item" id="navLke" data-tab="lke" onclick="switchTab('lke', this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+              <span>Checklist LKE</span>
+            </span>
+            <span class="nav-count hidden" id="navLkeCount">0</span>
+          </button>
+          <button type="button" class="nav-item hidden" id="navAdmin" data-tab="admin" onclick="switchTab('admin', this)">
+            <span class="nav-item-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Admin &amp; Log</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-label">Pintasan Indikator</div>
+          <button type="button" class="nav-item" onclick="jumpToUnit('LEMBAGA')">
+            <span class="nav-item-left"><span class="folder-dot" style="background:#475569;"></span><span>Lembaga (7 IK)</span></span>
+          </button>
+          <button type="button" class="nav-item" onclick="jumpToUnit('RENDATIN')">
+            <span class="nav-item-left"><span class="folder-dot" style="background:#9e1c22;"></span><span>Rendatin (8 IK)</span></span>
+          </button>
+          <button type="button" class="nav-item" onclick="jumpToUnit('TEKNIS')">
+            <span class="nav-item-left"><span class="folder-dot" style="background:#2b5b84;"></span><span>Teknis &amp; Hukum (6 IK)</span></span>
+          </button>
+          <button type="button" class="nav-item" onclick="jumpToUnit('KUL')">
+            <span class="nav-item-left"><span class="folder-dot" style="background:#d97706;"></span><span>KUL (20 IK)</span></span>
+          </button>
+          <button type="button" class="nav-item" onclick="jumpToUnit('SDM')">
+            <span class="nav-item-left"><span class="folder-dot" style="background:#16a34a;"></span><span>Parmas &amp; SDM (8 IK)</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="sidebar-notice">
+          <div class="notice-badge-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <strong class="sidebar-notice-title">Batas Maksimal Pengisian</strong>
+          <p>Segera input sekarang, paling lambat selesai sebelum batas waktu berikut:</p>
+          <div class="deadline-list" id="sidebarDeadlineList"></div>
+          <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="switchTab('input', document.querySelector('.nav-item[data-tab=&quot;input&quot;]'))">Buka Input Data</button>
+        </div>
+
+        <div class="sidebar-user">
+          <div class="user-mini">
+            <div class="avatar-sm" id="userInitials">AD</div>
+            <div class="user-mini-text">
+              <strong id="userNameLabel">-</strong>
+              <span id="userRoleLabel">-</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="openPinModal()" title="Ganti PIN">PIN</button>
+            <button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="logoutPortal()" title="Keluar">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="page-header">
+        <div class="page-header-left">
+          <button type="button" class="mobile-menu-btn" onclick="toggleSidebar(true)" aria-label="Buka Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-greeting" id="topbarTitle">Selamat datang, Admin!</h1>
+            <p class="page-sub" id="topbarSub">Pantauan Pengumpulan Evidence &amp; Penyusunan LKjIP 2026 &mdash; KPU Kota Singkawang</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <select id="dashPeriode" onchange="renderAll()" aria-label="Pilih Periode">
+            <option value="TAHUNAN">TAHUNAN (Final 2026)</option>
+            <option value="TW4">Triwulan IV (B12)</option>
+            <option value="TW3">Triwulan III (B09)</option>
+            <option value="TW2">Triwulan II (B06)</option>
+            <option value="TW1">Triwulan I (B03)</option>
+          </select>
+          <a id="btnPkDriveTop" href="#" target="_blank" rel="noopener noreferrer" class="btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Dokumen PK &amp; IKU</span>
+          </a>
+          <span id="driveRootLinkWrap"></span>
+          <button type="button" class="btn" onclick="reloadData()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Sinkron</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD (NOTICELINE LAYOUT) -->
+      <section id="tab-dashboard">
+        <div class="kpi-grid-5" id="kpiCards"></div>
+
+        <div class="dash-mid-grid" id="dashMidGrid">
+          <div class="card card-no-mb">
+            <div class="card-head">
+              <h3>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Progres Pengisian &amp; Verifikasi per Unit Pengampu
+              </h3>
+              <button type="button" class="btn btn-sm" onclick="reloadData()">Refresh</button>
+            </div>
+            <div id="dashSvgChart"></div>
+            <div class="insight-box" id="dashInsight"></div>
+          </div>
+
+          <div class="card card-no-mb admin-only hidden" id="dashActivityCard">
+            <div class="card-head">
+              <h3>Antrean &amp; Aktivitas Terbaru</h3>
+              <input type="text" id="dashQuickSearch" placeholder="Cari aktivitas / kode..." oninput="renderDashboardActivity()" style="padding:5px 9px;width:165px;font-size:12px;" />
+            </div>
+            <div id="recentAuditMini"></div>
+          </div>
+        </div>
+
+        <div class="dash-bot-grid">
+          <div class="card card-no-mb">
+            <div class="card-head">
+              <h3>Kelengkapan Input per Subbagian (42 IK)</h3>
+              <span class="muted" id="subSummaryText"></span>
+            </div>
+            <div id="unitProgressList"></div>
+          </div>
+
+          <div class="card card-no-mb">
+            <div class="card-head">
+              <h3>Matriks Cascading Lembaga (7 IK Ketua)</h3>
+              <button type="button" class="btn btn-sm" onclick="switchTab('input', document.querySelector('.nav-item[data-tab=&quot;input&quot;]'))">Lihat Semua</button>
+            </div>
+            <div class="table-wrap">
+              <table id="cascadingTable"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="card-head" style="margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">Deteksi Bagian yang Belum Lengkap</h3>
+              <p class="muted" style="margin:3px 0 0;">Menunjukkan persis subbagian &amp; komponen yang masih kosong (Bukti, Realisasi, Uraian Upaya, Rencana 2027, atau belum diajukan). Klik item untuk langsung melengkapi.</p>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="switchTab('input', document.querySelector('.nav-item[data-tab=&quot;input&quot;]'))">Buka Tab Input</button>
+          </div>
+          <div class="pill-tabs" id="dashGapUnitPills" style="margin-bottom:10px;"></div>
+          <div class="table-wrap">
+            <table id="dashGapTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INPUT & EVIDENCE (2-SCREEN GUIDED FLOW) -->
+      <section id="tab-input" class="hidden">
+        <!-- LAYAR 1: DAFTAR INDIKATOR RINGKAS -->
+        <div id="inputListView">
+          <div class="register-card">
+            <div class="register-top" style="margin-bottom:10px;">
+              <div class="pill-tabs" id="inputUnitPills"></div>
+              <input type="text" id="searchInd" placeholder="Cari kode, sasaran, atau indikator..." oninput="INPUT_PAGE=1;renderInputList();" style="min-width:250px;" />
+            </div>
+            <div class="register-top" style="margin-bottom:10px;">
+              <div class="pill-tabs" id="inputPillTabs"></div>
+              <select id="filterUnit" class="hidden" onchange="INPUT_PAGE=1;renderInputList();">
+                <option value="ALL">Semua Unit</option>
+                <option value="MINE">Tugas Unit Saya</option>
+                <option value="RENDATIN">RENDATIN</option>
+                <option value="TEKNIS">TEKNIS</option>
+                <option value="KUL">KUL</option>
+                <option value="SDM">SDM</option>
+                <option value="LEMBAGA">LEMBAGA</option>
+              </select>
+              <select id="filterStatus" class="hidden" onchange="INPUT_PAGE=1;renderInputList();">
+                <option value="ALL">ALL</option>
+                <option value="BELUM">BELUM</option>
+                <option value="DRAFT">DRAFT</option>
+                <option value="SIAP_REVIU">SIAP_REVIU</option>
+                <option value="DITERIMA_VALID">DITERIMA_VALID</option>
+                <option value="DITERIMA_CATATAN">DITERIMA_CATATAN</option>
+                <option value="DIKEMBALIKAN">DIKEMBALIKAN</option>
+              </select>
+            </div>
+            <div class="insight-box" id="inputInsightBanner" style="margin-top:0;margin-bottom:12px;"></div>
+            <div class="table-wrap">
+              <table id="inputTable"></table>
+            </div>
+            <div class="pagination-bar" id="inputPagination"></div>
+          </div>
+        </div>
+
+        <!-- LAYAR 2: LEMBAR KERJA FOKUS 1 INDIKATOR (3 LANGKAH) -->
+        <div id="inputWorkspaceView" class="hidden">
+          <div class="ws-sticky-wrap">
+            <div class="ws-sticky-card" id="wsHeaderCard">
+              <div class="ws-topbar">
+                <div class="ws-topbar-left">
+                  <button type="button" class="btn btn-sm" onclick="closeInputWorkspace()">&larr; Kembali ke Daftar</button>
+                  <span class="badge b-unit" id="wsUnitBadge">-</span>
+                  <strong class="mono" id="wsKodeBadge">-</strong>
+                  <span id="wsStatusBadge"></span>
+                  <span class="badge b-muted" id="wsPeriodeBadge">TAHUNAN</span>
+                </div>
+                <div class="ws-topbar-right">
+                  <span class="badge b-warn hidden" id="wsDirtyBadge">Belum Disimpan</span>
+                  <button type="button" class="btn btn-primary btn-sm hidden" id="wsSaveDraftTopBtn" onclick="saveWorkspaceCapaian('DRAFT', { keepOpen: true })">Simpan Draft</button>
+                  <button type="button" class="btn btn-sm" id="btnWsPrev" onclick="navigateWorkspace(-1)">&larr; Sebelumnya</button>
+                  <button type="button" class="btn btn-sm" id="btnWsNext" onclick="navigateWorkspace(1)">Berikutnya &rarr;</button>
+                </div>
+              </div>
+              <h2 id="wsTitle" style="margin:0 0 3px;font-size:15.5px;color:var(--ink-strong);line-height:1.35;"></h2>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:var(--ink-muted);">
+                <span id="wsSasaran" style="max-width:100%;"></span>
+                <span>&bull; <strong style="color:var(--ink-strong);">Target PK 2026:</strong> <span class="mono" style="color:var(--kpu-red);font-weight:600;" id="wsTarget">-</span></span>
+                <span><strong>Satuan:</strong> <span id="wsSatuan">-</span></span>
+                <span><strong>Karakteristik:</strong> <span id="wsKarakter">-</span></span>
+              </div>
+            </div>
+          </div>
+
+          <details class="ws-details" style="margin-bottom:12px;">
+            <summary>Lihat Definisi Operasional, Rumus Perhitungan &amp; Data Historis (2024&ndash;Renstra)</summary>
+            <div class="ws-details-body">
+              <div><strong>Definisi Operasional:</strong> <span id="wsDO"></span></div>
+              <div style="margin-top:4px;"><strong>Formulasi:</strong> <span id="wsFormulasi"></span></div>
+              <div style="margin-top:4px;" id="wsHistRow"></div>
+            </div>
+          </details>
+
+          <div id="wsAssistWrap"></div>
+
+          <!-- NAVIGASI MODE TAB 3 LANGKAH -->
+          <div class="ws-stepper-bar" id="wsStepperTabs" role="tablist">
+            <button type="button" class="ws-step-tab active" id="wsTab1" onclick="switchWsStep(1)" role="tab">
+              <span class="ws-step-badge">1</span>
+              <span>Bukti Dukung (Evidence)</span>
+              <span class="pill-count" id="wsTab1Pill">0 file</span>
+            </button>
+            <button type="button" class="ws-step-tab" id="wsTab2" onclick="switchWsStep(2)" role="tab">
+              <span class="ws-step-badge">2</span>
+              <span>Realisasi &amp; Anggaran</span>
+              <span class="pill-count" id="wsTab2Pill">-</span>
+            </button>
+            <button type="button" class="ws-step-tab" id="wsTab3" onclick="switchWsStep(3)" role="tab">
+              <span class="ws-step-badge">3</span>
+              <span>Uraian &amp; Simpan</span>
+              <span class="pill-count" id="wsTab3Pill">Draft</span>
+            </button>
+          </div>
+
+          <div class="step-stack">
+            <!-- LANGKAH 1: EVIDENCE & DOKUMEN WAJIB -->
+            <div class="step-card" id="wsStep1">
+              <div class="step-head">
+                <div class="step-num">1</div>
+                <div>
+                  <div class="step-title">Langkah 1: Siapkan Bukti Dukung (Evidence)</div>
+                  <div class="step-desc">Unggah file PDF/foto ke Drive atau tempel link Google Drive terlebih dahulu.</div>
+                </div>
+              </div>
+
+              <div class="guide-box" id="wsEvGuide"></div>
+              <div class="ev-list" id="wsEvList" style="margin-top:10px;"></div>
+              <div id="wsInheritedEvList" style="margin-top:8px;"></div>
+
+              <div class="drop-zone" id="wsEvActions" style="margin-top:12px;">
+                <div>
+                  <strong>Tambahkan Bukti Dukung Baru</strong>
+                  <div class="muted">File otomatis masuk folder subbagian di Google Drive.</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="openWsEvidence('UPLOAD')">+ Upload File ke Drive</button>
+                  <button type="button" class="btn btn-sm" onclick="openWsEvidence('LINK')">+ Tempel Link Drive</button>
+                </div>
+              </div>
+
+              <div class="ws-action-bar" style="margin-top:14px;">
+                <span class="muted">Lanjutkan setelah bukti siap (atau isi realisasi dulu).</span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="switchWsStep(2)">Lanjut ke Langkah 2: Realisasi &rarr;</button>
+              </div>
+            </div>
+
+            <!-- LANGKAH 2: REALISASI & PREDIKAT -->
+            <div class="step-card hidden" id="wsStep2">
+              <div class="step-head">
+                <div class="step-num">2</div>
+                <div>
+                  <div class="step-title">Langkah 2: Isi Realisasi Capaian Kinerja</div>
+                  <div class="step-desc">Masukkan angka realisasi; persentase capaian &amp; predikat Surat 4421 dihitung otomatis.</div>
+                </div>
+              </div>
+
+              <div class="guide-example" id="wsContohRealisasi"></div>
+
+              <div class="grid-2" style="gap:14px;align-items:start;margin-top:10px;">
+                <div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div class="form-row">
+                      <label for="wsRealNum">Realisasi Angka <span style="color:var(--kpu-red);">* Wajib</span></label>
+                      <input type="number" step="any" id="wsRealNum" placeholder="Contoh: 100" oninput="onWsRealNumInput()" />
+                    </div>
+                    <div class="form-row">
+                      <label for="wsRealTeks">Uraian Realisasi (Teks di Laporan) <span style="color:var(--kpu-red);">* Wajib</span></label>
+                      <input type="text" id="wsRealTeks" placeholder="Contoh: 100% / 1 Lembaga" oninput="markWsDirty()" />
+                    </div>
+                  </div>
+                  <details class="ws-details" id="wsAnggaranDetails">
+                    <summary>+ Isi Pagu &amp; Realisasi Anggaran (Opsional untuk Lampiran III Tabel C / PMK 214)</summary>
+                    <div class="ws-details-body">
+                      <div class="grid-2" style="gap:10px;">
+                        <div class="form-row" style="margin-bottom:0;"><label for="wsPagu">Pagu Anggaran (Rp)</label><input type="number" id="wsPagu" placeholder="0" oninput="markWsDirty();previewWsEfficiency()" /></div>
+                        <div class="form-row" style="margin-bottom:0;"><label for="wsRealAngg">Realisasi Anggaran (Rp)</label><input type="number" id="wsRealAngg" placeholder="0" oninput="markWsDirty();previewWsEfficiency()" /></div>
+                      </div>
+                      <div class="muted" id="wsEffPreview" style="margin-top:6px;"></div>
+                    </div>
+                  </details>
+                </div>
+
+                <div class="predikat-live" id="wsPredikatBox">
+                  <div>
+                    <div class="muted">Estimasi Capaian Kinerja</div>
+                    <strong style="font-size:15px;">Belum diisi</strong>
+                  </div>
+                  <span class="badge b-muted">-</span>
+                </div>
+              </div>
+
+              <div class="ws-action-bar" style="margin-top:14px;">
+                <button type="button" class="btn btn-sm" onclick="switchWsStep(1)">&larr; Kembali ke Langkah 1</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" id="btnSaveDraftStep2" onclick="saveWorkspaceCapaian('DRAFT', { keepOpen: true })">Simpan Draft</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="switchWsStep(3)">Lanjut ke Langkah 3: Uraian &amp; Simpan &rarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- LANGKAH 3: URAIAN & KIRIM -->
+            <div class="step-card hidden" id="wsStep3">
+              <div class="step-head">
+                <div class="step-num">3</div>
+                <div>
+                  <div class="step-title">Langkah 3: Uraian Singkat &amp; Simpan</div>
+                  <div class="step-desc">Digunakan otomatis untuk bahan narasi Bab III LKjIP.</div>
+                </div>
+              </div>
+
+              <div id="wsOver110Alert" class="hidden alert alert-err" style="margin-bottom:10px;"></div>
+              <div id="wsReviuNoteAlert" class="hidden alert alert-info" style="margin-bottom:10px;"></div>
+              <div class="guide-box" id="wsStep3Guide" style="margin-bottom:10px;">
+                <strong>Panduan Mutu Uraian (Bahan Narasi Bab III):</strong>
+                <span class="muted"> (1) Uraikan faktor pendorong &amp; perbandingan capaian tahun 2025 bila tersedia; (2) Jelaskan alasannya bila capaian &gt;110%; (3) Tulis rencana perbaikan 2027 beserta perkiraan jadwal (mis. mulai TW I 2027) dan pelaksananya.</span>
+              </div>
+
+              <div class="form-row">
+                <label for="wsUpaya">Upaya Nyata / Faktor Keberhasilan <span style="color:var(--kpu-red);">* Wajib</span></label>
+                <textarea id="wsUpaya" style="min-height:66px;" oninput="markWsDirty();updateWsStepTabs()" placeholder="Contoh: Melaksanakan rapat koordinasi berkala per triwulan, pemadanan data aplikasi, serta pelaporan tepat waktu melampaui realisasi tahun 2025..."></textarea>
+              </div>
+              <div class="grid-2" style="gap:10px;">
+                <div class="form-row">
+                  <label for="wsKendala">Kendala / Hambatan (Opsional)</label>
+                  <textarea id="wsKendala" style="min-height:58px;" oninput="markWsDirty()" placeholder="Kosongkan atau isi jika terdapat hambatan SDM, anggaran, regulasi, atau eksternal..."></textarea>
+                </div>
+                <div class="form-row">
+                  <label for="wsSolusi">Rencana Perbaikan Tahun 2027 (Jadwal &amp; Pelaksana Jelas) <span style="color:var(--kpu-red);">* Wajib</span></label>
+                  <textarea id="wsSolusi" style="min-height:58px;" oninput="markWsDirty();updateWsStepTabs()" placeholder="Contoh: Melaksanakan monitoring berkala setiap akhir triwulan mulai TW I 2027 oleh Kasubbag pengampu..."></textarea>
+                </div>
+              </div>
+
+              <div class="ws-action-bar" id="wsActionBar">
+                <button type="button" class="btn btn-sm" onclick="switchWsStep(2)">&larr; Kembali ke Langkah 2</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn" onclick="saveWorkspaceCapaian('DRAFT')">Simpan Draft</button>
+                  <button type="button" class="btn btn-primary" onclick="saveWorkspaceCapaian('SIAP_REVIU')">Simpan &amp; Ajukan Verifikasi &rarr;</button>
+                </div>
+              </div>
+
+              <div class="admin-only ws-admin-bar hidden" id="wsAdminBar">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                  <strong style="font-size:12.5px;">Panel Verifikator / Admin</strong>
+                  <button type="button" class="btn btn-sm" onclick="openVerifFromWorkspace()">Buka Lembar Verifikasi 5 Kriteria</button>
+                </div>
+                <div class="form-row" style="margin-bottom:8px;">
+                  <label for="wsCatatanReviu">Catatan Verifikator (Opsional)</label>
+                  <input type="text" id="wsCatatanReviu" placeholder="Catatan perbaikan atau konfirmasi kelengkapan bukti..." />
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-ok btn-sm" onclick="saveWorkspaceCapaian('DITERIMA_VALID')">Sahkan VALID</button>
+                  <button type="button" class="btn btn-sm" onclick="saveWorkspaceCapaian('DITERIMA_CATATAN')">Terima dgn Catatan</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="saveWorkspaceCapaian('DIKEMBALIKAN')">Kembalikan ke Unit</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LEMBAR VERIFIKASI (ADMIN) -->
+      <section id="tab-verifikasi" class="hidden">
+        <div class="register-card">
+          <div class="register-top" style="margin-bottom:10px;">
+            <div class="pill-tabs" id="verifUnitPills"></div>
+            <input type="text" id="verifSearch" placeholder="Cari kode, unit, atau indikator..." oninput="VERIF_PAGE=1;renderVerifTab();" style="min-width:250px;" />
+          </div>
+          <div class="register-top" style="margin-bottom:10px;">
+            <div class="pill-tabs" id="verifPillTabs"></div>
+            <span class="muted" style="font-size:12px;">Lampiran II Surat Sekjen 4421/2026 (5 Kriteria Cross-Check)</span>
+          </div>
+          <div class="insight-box" id="verifInsight" style="margin-top:0;margin-bottom:12px;"></div>
+          <div class="table-wrap">
+            <table id="verifTable"></table>
+          </div>
+          <div class="pagination-bar" id="verifPagination"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: BANTU ISI LAPKIN (MODE TAB COMPACT) -->
+      <section id="tab-lapkin" class="hidden">
+        <div class="register-card">
+          <div class="register-top" style="margin-bottom:10px;">
+            <div class="pill-tabs" id="lapkinLevelPills"></div>
+            <div class="pill-tabs" id="lapkinSubPills"></div>
+            <select id="lapkinLevel" class="hidden" onchange="renderLapkinComposer()">
+              <option value="LEMBAGA">LEMBAGA</option>
+              <option value="SUBBAGIAN">SUBBAGIAN</option>
+            </select>
+            <select id="lapkinSubFilter" class="hidden" onchange="renderLapkinComposer()">
+              <option value="ALL">ALL</option>
+              <option value="RENDATIN">RENDATIN</option>
+              <option value="TEKNIS">TEKNIS</option>
+              <option value="KUL">KUL</option>
+              <option value="SDM">SDM</option>
+            </select>
+          </div>
+
+          <div class="ws-stepper-bar" id="lapkinTabs" style="grid-template-columns:repeat(4, minmax(0, 1fr));margin-bottom:14px;">
+            <button type="button" class="ws-step-tab active" data-ltab="A" onclick="switchLapkinTab('A')">
+              <span class="ws-step-badge">A</span><span>Tabel A: Capaian IK</span>
+            </button>
+            <button type="button" class="ws-step-tab" data-ltab="B" onclick="switchLapkinTab('B')">
+              <span class="ws-step-badge">B</span><span>Tabel B: Renstra 2029</span>
+            </button>
+            <button type="button" class="ws-step-tab" data-ltab="C" onclick="switchLapkinTab('C')">
+              <span class="ws-step-badge">C</span><span>Tabel C: PMK 214</span>
+            </button>
+            <button type="button" class="ws-step-tab" data-ltab="NARASI" onclick="switchLapkinTab('NARASI')">
+              <span class="ws-step-badge">N</span><span>Narasi Bab III</span><span class="pill-count" id="lapkinNarasiCount">7</span>
+            </button>
+          </div>
+
+          <div id="lapkinMatricesPreview"></div>
+          <div id="lapkinList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CHECKLIST LKE SAKIP -->
+      <section id="tab-lke" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Checklist Kelengkapan Dokumen LKE SAKIP 2026</h3>
+              <p class="muted" style="margin:3px 0 0;">Menutup seluruh 4 Rekomendasi LHE Inspektorat Utama 2025 (Perencanaan, SMART Time-bound, Benchmark Realisasi Nasional, SDM Evaluator), Kpt Sekjen 993/2025, SE 1/2026 &amp; Surat 4421/2026.</p>
+            </div>
+          </div>
+          <div class="pill-tabs admin-only hidden" id="lkePicPills" style="margin-bottom:10px;"></div>
+          <div class="insight-box" id="lkeLheBanner" style="margin-top:0;margin-bottom:12px;"></div>
+          <div class="table-wrap">
+            <table id="lkeTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: ADMIN & AUDIT LOG -->
+      <section id="tab-admin" class="hidden">
+        <div class="card">
+          <div class="toolbar" style="margin-bottom:0;">
+            <div>
+              <h3 style="margin:0;">Pengaturan Folder Google Drive</h3>
+              <p class="muted" style="margin:3px 0 0;">Buat atau sinkronkan folder induk <strong>LAPKIN 2026 - KPU Kota Singkawang</strong> dan subfolder unit.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="runInitDrive()">Inisialisasi Folder Drive</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>Persetujuan Request Akses Operator</h3></div>
+            <div id="reqList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Tambah Operator &amp; Daftar Akun Aktif</h3></div>
+            <div class="form-row">
+              <label for="addEmail">Email Gmail</label>
+              <input type="email" id="addEmail" placeholder="operator@gmail.com" />
+            </div>
+            <div class="grid-2" style="gap:10px;">
+              <div class="form-row">
+                <label for="addNama">Nama Pegawai</label>
+                <input type="text" id="addNama" placeholder="Nama Lengkap" />
+              </div>
+              <div class="form-row">
+                <label for="addUnit">Unit / Role</label>
+                <select id="addUnit">
+                  <option value="RENDATIN">RENDATIN</option>
+                  <option value="TEKNIS">TEKNIS</option>
+                  <option value="KUL">KUL</option>
+                  <option value="SDM">SDM</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </div>
+            </div>
+            <div class="insight-box" style="margin-top:0;margin-bottom:10px;">
+              <strong>PIN Awal Otomatis (<span class="mono">123456</span>):</strong> Akun baru otomatis diberikan PIN default <code class="mono">123456</code> dan sistem langsung mengarahkan operator mengganti PIN pribadi saat pertama kali masuk.
+            </div>
+            <button type="button" class="btn btn-primary" onclick="saveManualUser()">Tambah / Simpan Operator</button>
+            <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+            <h3 style="margin:0 0 8px;font-size:13.5px;">Daftar Akun Terdaftar</h3>
+            <div id="usersList"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <h3 style="margin:0;">Riwayat Aktivitas Lengkap (Audit Trail)</h3>
+            <input type="text" id="auditFilter" placeholder="Filter email, unit, aksi, atau kode..." oninput="renderAdmin()" />
+          </div>
+          <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+            <table id="auditTable"></table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-backdrop" id="verifModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div><h3 id="vTitle">Lembar Verifikasi Data Kinerja</h3><div id="vSub" class="muted"></div></div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('verifModal')">Tutup</button>
+      </div>
+      <input type="hidden" id="vKode" />
+      <input type="hidden" id="vPeriode" />
+      <div id="vSummaryBox" class="alert alert-info"></div>
+      <div class="card" style="background:var(--bg-subtle);padding:12px 16px;">
+        <h4 style="margin:0 0 8px;font-size:13px;">Checklist Pengecekan Silang (Cross-Check) Bukti Dukung</h4>
+        <div class="check-row"><div><strong>1. Kesesuaian Definisi &amp; Formula</strong><div class="muted">Realisasi sesuai Kamus IKU/PK</div></div><select id="vc1"><option value="Sesuai">Sesuai</option><option value="Tidak Sesuai">Tidak Sesuai</option></select></div>
+        <div class="check-row"><div><strong>2. Ketersediaan Bukti Dukung Sah</strong><div class="muted">SK, BA, Laporan, Rekap Aplikasi KPU</div></div><select id="vc2"><option value="Lengkap">Lengkap</option><option value="Kurang Lengkap">Kurang Lengkap</option><option value="Tidak Ada">Tidak Ada</option></select></div>
+        <div class="check-row"><div><strong>3. Konsistensi Angka &amp; Dokumen</strong><div class="muted">Angka laporan sama dengan bukti dukung</div></div><select id="vc3"><option value="Konsisten">Konsisten</option><option value="Tidak Konsisten">Tidak Konsisten</option></select></div>
+        <div class="check-row"><div><strong>4. Konsistensi Data Anggaran</strong><div class="muted">Realisasi anggaran selaras data keuangan</div></div><select id="vc4"><option value="Selaras">Selaras</option><option value="Belum Selaras">Belum Selaras</option></select></div>
+        <div class="check-row"><div><strong>5. Kelengkapan Analisis Awal</strong><div class="muted">Tersedia pendorong/penghambat &amp; RTL</div></div><select id="vc5"><option value="Tersedia">Tersedia</option><option value="Belum Tersedia">Belum Tersedia</option></select></div>
+      </div>
+      <div class="grid-2" style="gap:10px;margin-top:10px;">
+        <div class="form-row" style="margin-bottom:0;"><label for="vTemuan">Temuan / Catatan Verifikasi (Opsional)</label><textarea id="vTemuan" style="min-height:52px;"></textarea></div>
+        <div class="form-row" style="margin-bottom:0;"><label for="vRekom">Rekomendasi / Tindak Lanjut (Opsional)</label><textarea id="vRekom" style="min-height:52px;"></textarea></div>
+      </div>
+      <select id="vStatus" class="hidden">
+        <option value="DITERIMA_VALID">DITERIMA / VALID (Layak masuk draf LKjIP)</option>
+        <option value="DITERIMA_CATATAN">DITERIMA DENGAN CATATAN PERBAIKAN</option>
+        <option value="DIKEMBALIKAN">DIKEMBALIKAN / DITOLAK (Bukti dukung tidak sah/lengkap)</option>
+      </select>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+        <button type="button" class="btn btn-sm" onclick="copyLembarVerifikasi()">Salin Lembar Verifikasi (Siap Cetak)</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-danger btn-sm" onclick="submitVerifDecision('DIKEMBALIKAN')">Tolak / Kembalikan</button>
+          <button type="button" class="btn btn-sm" onclick="submitVerifDecision('DITERIMA_CATATAN')">Setuju dgn Catatan</button>
+          <button type="button" class="btn btn-ok btn-sm" onclick="submitVerifDecision('DITERIMA_VALID')">Setujui (VALID)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="evModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div><h3 id="evTitle">Tambah Evidence</h3><div id="evSub" class="muted"></div></div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('evModal')">Tutup</button>
+      </div>
+      <input type="hidden" id="evKode" /><input type="hidden" id="evUnit" /><input type="hidden" id="evPeriode" />
+      <div class="seg-tabs">
+        <button type="button" class="seg-btn active" id="pillUpload" onclick="switchEvMode('UPLOAD')">Mode A: Upload File ke Drive</button>
+        <button type="button" class="seg-btn" id="pillLink" onclick="switchEvMode('LINK')">Mode B: Tempel Link Drive / URL</button>
+      </div>
+      <div class="form-row">
+        <label for="evJenis">Jenis Evidence</label>
+        <select id="evJenis">
+          <option value="Berita Acara/Notulen">Berita Acara / Notulen Rapat</option>
+          <option value="SK/Surat Tugas">SK / Surat Tugas / Nota Dinas</option>
+          <option value="Laporan/Dokumen">Laporan / Dokumen PDF / Excel</option>
+          <option value="Screenshot Aplikasi">Screenshot Aplikasi (OM-SPAN/SAKTI/SIDALIH/e-Monev/e-PPID)</option>
+          <option value="Dokumentasi Foto/Daftar Hadir">Dokumentasi Foto / Daftar Hadir</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="evJudul">Keterangan / Nama Dokumen Evidence <span style="color:var(--kpu-red);">* Wajib</span></label>
+        <input type="text" id="evJudul" placeholder="Contoh: Laporan Survei SKM Triwulan IV" oninput="previewEvFileName()" />
+        <div class="muted" style="margin-top:4px;">Nama file di komputer Anda bebas; di Drive akan tersimpan otomatis sebagai: <code id="evPreviewName" style="background:#f8fafc;border:1px solid #cbd5e1;padding:1px 6px;border-radius:4px;">-</code></div>
+      </div>
+      <div id="evUploadBox">
+        <div class="form-row">
+          <label>Pilih File dari Komputer (PDF, JPG/PNG, DOCX, XLSX &le; 20 MB)</label>
+          <input type="file" id="evFile" class="file-native-input" onchange="previewEvFileName()" />
+          <label for="evFile" class="file-dropzone" id="evDropzone" ondragover="onEvDragOver(event)" ondragleave="onEvDragLeave(event)" ondrop="onEvDrop(event)">
+            <span class="file-dz-left">
+              <span class="file-dz-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <span style="min-width:0;flex:1;">
+                <span class="file-dz-title" id="evFileTitle">Pilih file atau seret ke sini</span>
+                <span class="file-dz-meta" id="evFileMeta">Belum ada file dipilih &bull; Maksimal 20 MB</span>
+              </span>
+            </span>
+            <span class="file-dz-btn" id="evFileBtn">Pilih File</span>
+          </label>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="submitUploadEvidence()">Upload ke Google Drive</button>
+      </div>
+      <div id="evLinkBox" class="hidden">
+        <div class="form-row"><label for="evUrl">Link Google Drive / URL Publikasi</label><input type="url" id="evUrl" placeholder="https://drive.google.com/file/d/..." /></div>
+        <button type="button" class="btn btn-primary" onclick="submitLinkEvidence()">Simpan Link &amp; Buat Shortcut</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lkeModal">
+    <div class="modal">
+      <div class="modal-header"><h3 id="lkeModalTitle">Update Checklist LKE</h3><button type="button" class="btn btn-sm" onclick="closeModal('lkeModal')">Tutup</button></div>
+      <input type="hidden" id="lkeKode" />
+      <div class="form-row"><label for="lkeStatus">Status Kelengkapan</label><select id="lkeStatus"><option value="BELUM">BELUM</option><option value="PROSES">PROSES</option><option value="LENGKAP">LENGKAP</option><option value="TERVERIFIKASI">TERVERIFIKASI</option></select></div>
+      <div class="form-row"><label for="lkeLink">Link Evidence Utama</label><input type="url" id="lkeLink" placeholder="https://drive.google.com/..." /></div>
+      <div class="form-row"><label for="lkeCatatan">Catatan</label><textarea id="lkeCatatan"></textarea></div>
+      <button type="button" class="btn btn-primary" onclick="submitLkeUpdate()">Simpan Status LKE</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="pinModalTitle">Ubah PIN Akun</h3>
+        <button type="button" class="btn btn-sm" id="btnClosePinModal" onclick="closeModal('pinModal')">Tutup</button>
+      </div>
+      <div id="pinDefaultAlert" class="hidden alert alert-err" style="margin-bottom:10px;"></div>
+      <div class="form-row" id="oldPinGroup">
+        <label for="oldPin">PIN Lama</label>
+        <input type="password" id="oldPin" />
+      </div>
+      <div class="form-row">
+        <label for="newPin">PIN Baru Pribadi (min. 4 karakter, bukan <span class="mono">123456</span>)</label>
+        <input type="password" id="newPin" placeholder="Masukkan PIN baru Anda" onkeydown="if(event.key==='Enter') submitChangePin();" />
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitChangePin()">Simpan PIN Pribadi</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="deleteUserModal">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>Konfirmasi Hapus Akun Operator</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('deleteUserModal')">Tutup</button>
+      </div>
+      <div class="alert alert-err" style="margin-bottom:12px;">
+        <div>
+          <strong>Apakah Anda yakin ingin menghapus akun ini dari Portal LAPKIN 2026?</strong>
+          <div id="delUserDetail" style="margin-top:6px;line-height:1.45;"></div>
+        </div>
+      </div>
+      <p class="muted" style="margin:0 0 14px;">Akses login operator ini akan dicabut secara permanen (riwayat input dan audit log sebelumnya tetap tersimpan). Jika ingin memindahkan unit, gunakan tombol <strong>Ubah Role</strong>.</p>
+      <input type="hidden" id="delUserEmail" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnCancelDeleteUser" onclick="closeModal('deleteUserModal')">Batal</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDeleteUser" onclick="confirmDeleteUserAccount()">Ya, Hapus Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="appConfirmModal" style="z-index:85;">
+    <div class="modal" style="max-width:450px;">
+      <div class="modal-header">
+        <h3 id="appConfirmTitle">Konfirmasi Tindakan</h3>
+        <button type="button" class="btn btn-sm" onclick="resolveAppConfirm(false)">Tutup</button>
+      </div>
+      <div id="appConfirmAlert" class="alert alert-info" style="margin-bottom:10px;">
+        <div id="appConfirmMsg" style="line-height:1.5;"></div>
+      </div>
+      <p class="muted" id="appConfirmDetail" style="margin:0 0 14px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnAppConfirmCancel" onclick="resolveAppConfirm(false)">Batal</button>
+        <button type="button" class="btn btn-primary" id="btnAppConfirmOk" onclick="resolveAppConfirm(true)">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js?v=20261229y"></script>
+  <script src="app.js?v=20261229y"></script>
+</body>
+</html>
