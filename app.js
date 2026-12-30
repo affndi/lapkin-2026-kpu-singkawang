@@ -142,9 +142,62 @@ function parseNumericFromText(txt) {
   return s ? Number(s[0]) : NaN;
 }
 
+const SAKIP_RANGES = [
+  { grade: 'AA', min: 90, minInclusive: false, max: 100, label: 'AA — Sangat Memuaskan (>90–100)' },
+  { grade: 'A',  min: 80, minInclusive: false, max: 90,  label: 'A — Memuaskan (>80–90)' },
+  { grade: 'BB', min: 70, minInclusive: false, max: 80,  label: 'BB — Sangat Baik (>70–80)' },
+  { grade: 'B',  min: 60, minInclusive: false, max: 70,  label: 'B — Baik (>60–70)' },
+  { grade: 'CC', min: 50, minInclusive: false, max: 60,  label: 'CC — Cukup (>50–60)' },
+  { grade: 'C',  min: 30, minInclusive: false, max: 50,  label: 'C — Kurang (>30–50)' },
+  { grade: 'D',  min: 0,  minInclusive: true,  max: 30,  label: 'D — Sangat Kurang (0–30)' },
+];
+
+function findSakipGradeByScore(score) {
+  if (isNaN(score)) return null;
+  if (score > 100) return SAKIP_RANGES[0];
+  if (score <= 0) return SAKIP_RANGES[SAKIP_RANGES.length - 1];
+  return SAKIP_RANGES.find((r) => (r.minInclusive ? score >= r.min : score > r.min) && score <= r.max) || SAKIP_RANGES[SAKIP_RANGES.length - 1];
+}
+
+function findSakipGradeByText(txt) {
+  const m = String(txt || '').toUpperCase().match(/\b(AA|BB|CC|A|B|C|D)\b/);
+  if (!m) return null;
+  return SAKIP_RANGES.find((r) => r.grade === m[1]) || null;
+}
+
+function computePredikatPct(m, cap) {
+  const targetRange = findSakipGradeByText(m && m.target_2026) || SAKIP_RANGES.find((r) => r.grade === 'BB');
+  const minThreshold = Number((m && m.target_numerik) || 0) > 0 ? Number(m.target_numerik) : (targetRange.min + 0.01);
+  const rawNum = cap && cap.realisasi_numerik !== '' && cap.realisasi_numerik !== undefined && cap.realisasi_numerik !== null
+    ? Number(cap.realisasi_numerik)
+    : parseNumericFromText(cap && cap.realisasi_teks);
+
+  let score = rawNum;
+  let gradeObj = !isNaN(score) ? findSakipGradeByScore(score) : null;
+  if (!gradeObj) {
+    gradeObj = findSakipGradeByText(cap && cap.realisasi_teks);
+    if (gradeObj) {
+      score = gradeObj.grade === targetRange.grade ? targetRange.max : (gradeObj.min + gradeObj.max) / 2;
+    }
+  }
+  if (isNaN(score) || !gradeObj) return { pct: NaN, sakipGrade: '' };
+
+  const inTargetRange = (targetRange.minInclusive ? score >= targetRange.min : score > targetRange.min) && score <= targetRange.max;
+  let pct;
+  if (inTargetRange) {
+    pct = 100;
+  } else if (score > targetRange.max) {
+    pct = Math.round((score / targetRange.max) * 10000) / 100;
+  } else {
+    pct = Math.min(99.99, Math.round((score / minThreshold) * 10000) / 100);
+  }
+  return { pct: pct, sakipGrade: gradeObj.grade };
+}
+
 function computePerformance(m, cap) {
   const targetNum = Number((m && m.target_numerik) || 0);
   const karakter = getKarakteristik(m);
+  const satLower = String((m && m.satuan) || '').toLowerCase();
   if (!cap) {
     return { pct: null, pctDisplay: '-', predikat: 'Belum Diisi', badgeClass: 'b-muted', over110: false };
   }
@@ -158,19 +211,28 @@ function computePerformance(m, cap) {
     };
   }
 
-  let pct = cap.capaian_persen !== '' && cap.capaian_persen !== undefined && cap.capaian_persen !== null
-    ? Number(cap.capaian_persen)
-    : NaN;
+  let pct = NaN;
+  let sakipGrade = '';
 
-  if (isNaN(pct)) {
-    const rNum = cap.realisasi_numerik !== '' && cap.realisasi_numerik !== undefined
-      ? Number(cap.realisasi_numerik)
-      : parseNumericFromText(cap.realisasi_teks);
-    if (!isNaN(rNum)) {
-      pct = karakter.toLowerCase() === 'negatif'
-        ? (2 - (rNum / targetNum)) * 100
-        : (rNum / targetNum) * 100;
-      pct = Math.round(pct * 100) / 100;
+  if (satLower === 'predikat') {
+    const pRes = computePredikatPct(m, cap);
+    pct = pRes.pct;
+    sakipGrade = pRes.sakipGrade;
+  } else {
+    pct = cap.capaian_persen !== '' && cap.capaian_persen !== undefined && cap.capaian_persen !== null
+      ? Number(cap.capaian_persen)
+      : NaN;
+
+    if (isNaN(pct)) {
+      const rNum = cap.realisasi_numerik !== '' && cap.realisasi_numerik !== undefined && cap.realisasi_numerik !== null
+        ? Number(cap.realisasi_numerik)
+        : parseNumericFromText(cap.realisasi_teks);
+      if (!isNaN(rNum)) {
+        pct = karakter.toLowerCase() === 'negatif'
+          ? (2 - (rNum / targetNum)) * 100
+          : (rNum / targetNum) * 100;
+        pct = Math.round(pct * 100) / 100;
+      }
     }
   }
 
@@ -195,6 +257,7 @@ function computePerformance(m, cap) {
     pct: pct,
     pctDisplay: pct + '%',
     predikat: predikat,
+    sakipGrade: sakipGrade,
     badgeClass: badgeClass,
     over110: pct > 110,
   };
@@ -1315,17 +1378,29 @@ function buildEvidenceGuideHtml(m, per) {
 
 function buildRealisasiExampleHtml(m) {
   const sat = String((m && m.satuan) || '%').trim();
+  const kode = String((m && m.kode) || '').toUpperCase();
   const tgt = String((m && m.target_2026) || '100%').trim();
   const tNum = Number((m && m.target_numerik) || 100) || 100;
   let exNum = String(tNum);
   let exTeks = tgt;
+  let extraNote = '';
   if (sat === '%') { exNum = String(tNum); exTeks = `${tNum}% (s.d. Des 2026)`; }
-  else if (sat.toLowerCase() === 'predikat') { exNum = '78.50'; exTeks = '78.50 (BB)'; }
-  else if (sat.toLowerCase() === 'orang') { exNum = String(tNum); exTeks = `${tNum} orang (TA 2026)`; }
+  else if (sat.toLowerCase() === 'predikat') {
+    exNum = '76.20';
+    exTeks = '76.20 (BB)';
+    extraNote = `<div style="margin-top:4px;"><strong>Skala SAKIP PermenPANRB 88/2021:</strong> Nilai <span class="mono">&gt;70,00 s.d. 80,00</span> (Predikat <strong>BB</strong>) otomatis dihitung <strong>100% Tercapai</strong> (tidak &lt;100% dan tidak &gt;100%). Hanya nilai <span class="mono">&gt;80</span> (kategori A/AA) yang dihitung &gt;100%.</div>`;
+  } else if (kode === 'TKN-06') {
+    exNum = '77';
+    exTeks = '77 (Level 3 / Terdefinisi)';
+    extraNote = `<div style="margin-top:4px;"><strong>Konversi Skala SPIP:</strong> Target menggunakan skala <span class="mono">0–100</span>. Jika nilai LHE/PK APIP memakai skala <span class="mono">1–5</span> (mis. 3,85), konversikan dulu dengan rumus <span class="mono">(skor / 5) × 100</span> (contoh: 3,85 / 5 × 100 = <strong>77</strong>).</div>`;
+  } else if (kode === 'TKN-04' || kode === 'TKN-05') {
+    extraNote = `<div style="margin-top:4px;"><strong>Kondisi Nihil (Surat 4421):</strong> Jika sepanjang tahun 2026 tidak ada permohonan/pengaduan masuk, isi <span class="mono">0</span>, jelaskan kondisi nihil pada uraian realisasi/hambatan, dan unggah <em>Surat Keterangan Nihil</em>.</div>`;
+  } else if (sat.toLowerCase() === 'orang') { exNum = String(tNum); exTeks = `${tNum} orang (TA 2026)`; }
   else if (sat.toLowerCase() === 'lembaga') { exNum = String(tNum); exTeks = `${tNum} Lembaga (TA 2026)`; }
   else if (sat.toLowerCase() === 'laporan') { exNum = String(tNum); exTeks = `${tNum} Laporan (TA 2026)`; }
   return `
     <div><strong>Contoh Pengisian Realisasi (Target ${esc(tgt)}):</strong> Isi <em>Realisasi Angka</em> = <code style="background:#fff;border:1px solid #bfdbfe;padding:1px 5px;border-radius:4px;">${esc(exNum)}</code> dan <em>Uraian Realisasi</em> = <code style="background:#fff;border:1px solid #bfdbfe;padding:1px 5px;border-radius:4px;">${esc(exTeks)}</code>.</div>
+    ${extraNote}
     <div class="muted" style="margin-top:3px;"><strong>Pembanding LHE Inspektorat (3.b.5–6):</strong> 2024: <span class="mono">${esc(m.hist_2024 || '-')}</span> &bull; 2025: <span class="mono">${esc(m.hist_2025 || '-')}</span> &bull; Standar Nasional: <span class="mono">${esc(m.benchmark_prov_ri || '-')}</span></div>
   `;
 }
@@ -1709,7 +1784,12 @@ function onWsRealNumInput() {
   const teksEl = document.getElementById('wsRealTeks');
   if (m && val !== '' && (!teksEl.value || teksEl.dataset.auto === '1')) {
     const sat = String(m.satuan || '');
-    teksEl.value = sat === '%' ? `${val}%` : (sat === 'Predikat' || sat === 'Nilai' ? val : `${val} ${sat}`.trim());
+    if (sat === 'Predikat') {
+      const g = findSakipGradeByScore(Number(val));
+      teksEl.value = g ? `${val} (${g.grade})` : val;
+    } else {
+      teksEl.value = sat === '%' ? `${val}%` : (sat === 'Nilai' ? val : `${val} ${sat}`.trim());
+    }
     teksEl.dataset.auto = '1';
   }
   markWsDirty();
@@ -1734,10 +1814,10 @@ function previewWsPct() {
   box.className = `predikat-live ${tone}`;
   box.innerHTML = `
     <div>
-      <div class="muted">Estimasi Capaian Kinerja</div>
+      <div class="muted">Estimasi Capaian Kinerja${perf.sakipGrade ? ' &bull; Predikat SAKIP: <strong>' + esc(perf.sakipGrade) + '</strong>' : ''}</div>
       <strong style="font-size:17px;">${esc(perf.pctDisplay)} &mdash; ${esc(perf.predikat)}</strong>
     </div>
-    <span class="badge ${perf.badgeClass}">${esc(perf.predikat)}</span>
+    <span class="badge ${perf.badgeClass}">${esc(perf.predikat)}${perf.sakipGrade ? ' (' + esc(perf.sakipGrade) + ')' : ''}</span>
   `;
   if (perf.over110) {
     overBox.innerHTML = `<div><strong>Perhatian Surat 4421 (&gt;110%):</strong> Capaian melebihi 110% (${esc(perf.pctDisplay)}). Mohon jelaskan rasional ketepatan penetapan target awal pada kolom <em>Upaya / Faktor Keberhasilan</em> di bawah.</div>`;
@@ -2486,7 +2566,7 @@ function buildNarrativeDraft(m, cap, perf, children, allEvs, per) {
     : `Kurun waktu pengukuran (Time-bound): Periode ${per} TA 2026 sebagai bagian pemantauan triwulanan berkelanjutan.`;
 
   const targetRational = String(m.kode).toUpperCase() === 'LMB-04'
-    ? ' Penetapan target BB (80) tahun 2026 ditingkatkan lebih menantang dibanding kategori B sebelumnya dengan mempertimbangkan capaian historis 2023 (76,85/BB), 2024 (77,25/BB), dan 2025 (76,20/BB) (Tindak Lanjut Catatan LHE 1.b.7).'
+    ? ' Penetapan target BB (>70–80) tahun 2026 ditingkatkan lebih menantang dibanding kategori B sebelumnya dengan mempertimbangkan capaian historis 2023 (76,85/BB), 2024 (77,25/BB), dan 2025 (76,20/BB) (Tindak Lanjut Catatan LHE 1.b.7).'
     : '';
 
   const verifLabel = cap && cap.status_verifikasi ? cap.status_verifikasi : 'BELUM_DIVERIFIKASI';
@@ -2533,7 +2613,7 @@ function buildLheFollowUpSummary(per) {
     `   Tindak lanjut: Telah menyusun dan menyelaraskan Renstra 2025-2029, IKU, RKT 2026, RAK 2026, dan PK 2026 (Ketua, Sekretaris, serta 4 Subbagian: 49 IK aktif) selaras SE KPU RI No. 26/2026, Pohon Kinerja, dan Matriks Peran Hasil (MPH).`,
     ``,
     `2. Rekomendasi 2 — Menyusun indikator kinerja sesuai kriteria SMART (khususnya Time-bound & target menantang):`,
-    `   Tindak lanjut: Setiap indikator dalam Kamus PK 2026 telah menegaskan batas waktu pengukuran (Time-bound: Tahun Anggaran 2026 s.d. 31 Desember 2026 / triwulanan), dan target nilai AKIP ditingkatkan menjadi BB (80) berbasis data historis 2023-2025 (1.b.5 & 1.b.7).`,
+    `   Tindak lanjut: Setiap indikator dalam Kamus PK 2026 telah menegaskan batas waktu pengukuran (Time-bound: Tahun Anggaran 2026 s.d. 31 Desember 2026 / triwulanan), dan target nilai AKIP ditingkatkan menjadi BB (>70–80) berbasis data historis 2023-2025 (1.b.5 & 1.b.7).`,
     ``,
     `3. Rekomendasi 3 — Menyusun Laporan Kinerja dengan membandingkan realisasi terhadap realisasi level nasional (Benchmark Kinerja) & tren historis:`,
     `   Tindak lanjut: Matriks Lampiran III (Tabel B) dan narasi Bab III LKjIP 2026 kini menyajikan perbandingan tren realisasi antarwaktu (2024-2026), target jangka menengah Renstra 2029, serta perbandingan eksplisit dengan realisasi dan target level nasional/KPU RI (3.b.5 & 3.b.6).`,
