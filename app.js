@@ -3091,7 +3091,10 @@ function closeAllCustomSelects(exceptWrap) {
 
 function syncCustomSelects(root) {
   const scope = root || document;
-  scope.querySelectorAll('.csel').forEach((wrap) => {
+  const wraps = [];
+  if (scope.classList && scope.classList.contains('csel')) wraps.push(scope);
+  scope.querySelectorAll('.csel').forEach((w) => wraps.push(w));
+  wraps.forEach((wrap) => {
     const sel = wrap.querySelector('select');
     const lbl = wrap.querySelector('.csel-label');
     if (!sel || !lbl) return;
@@ -3102,7 +3105,10 @@ function syncCustomSelects(root) {
 
 function enhanceCustomSelects(root) {
   const scope = root || document;
-  scope.querySelectorAll('select').forEach((sel) => {
+  const selects = [];
+  if (scope.tagName === 'SELECT') selects.push(scope);
+  scope.querySelectorAll('select').forEach((s) => selects.push(s));
+  selects.forEach((sel) => {
     if (sel.classList.contains('hidden')) return;
     if (sel.parentElement && sel.parentElement.classList.contains('csel')) {
       syncCustomSelects(sel.parentElement);
