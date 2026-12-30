@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230b" />
+  <link rel="stylesheet" href="styles.css?v=20261230c" />
 </head>
 <body>
   <!-- PUBLIC LANDING VIEW (HALAMAN AWAL PORTAL PENGGANTI GOOGLE SITES) -->
@@ -263,7 +263,7 @@
           <label for="reqKet">Jabatan / Keterangan (Opsional)</label>
           <input type="text" id="reqKet" placeholder="Contoh: Operator Subbag KUL" />
         </div>
-        <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitPublicRequest()">Kirim Permintaan Akses</button>
+        <button type="button" id="btnSubmitReq" class="btn btn-primary" style="width:100%;" onclick="submitPublicRequest()">Kirim Permintaan Akses</button>
       </div>
     </div>
   </div>
@@ -829,6 +829,7 @@
               <strong>PIN Awal Otomatis (<span class="mono">123456</span>):</strong> Akun baru otomatis diberikan PIN default <code class="mono">123456</code> dan sistem langsung mengarahkan operator mengganti PIN pribadi saat pertama kali masuk.
             </div>
             <button type="button" class="btn btn-primary" onclick="saveManualUser()">Tambah / Simpan Operator</button>
+            <div id="addUserFeedback" class="hidden" style="margin-top:8px;"></div>
             <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
             <h3 style="margin:0 0 8px;font-size:13.5px;">Daftar Akun Terdaftar</h3>
             <div id="usersList"></div>
@@ -1008,7 +1009,7 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="config.js?v=20261230b"></script>
-  <script src="app.js?v=20261230b"></script>
+  <script src="config.js?v=20261230c"></script>
+  <script src="app.js?v=20261230c"></script>
 </body>
 </html>

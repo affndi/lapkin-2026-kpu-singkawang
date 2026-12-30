@@ -462,12 +462,20 @@ async function doLogin() {
 
 async function submitPublicRequest() {
   const nama = document.getElementById('reqNama').value.trim();
-  const email = document.getElementById('reqEmail').value.trim();
+  const email = document.getElementById('reqEmail').value.trim().toLowerCase();
   const unit = document.getElementById('reqUnit').value;
   const pin = document.getElementById('reqPin').value.trim();
   const ket = document.getElementById('reqKet').value.trim();
   if (!nama || !email || pin.length < 4) {
     return setAuthFeedback('err', 'Nama lengkap, Email Gmail, dan PIN (min. 4 karakter) wajib diisi.');
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return setAuthFeedback('err', 'Masukkan alamat email Gmail yang valid.');
+  }
+  const btn = document.getElementById('btnSubmitReq');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
   }
   showToast('Mengirim permintaan akses...');
   try {
@@ -479,10 +487,29 @@ async function submitPublicRequest() {
     document.getElementById('reqKet').value = '';
   } catch (err) {
     setAuthFeedback('err', err.message);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Kirim Permintaan Akses';
+    }
   }
 }
 
-function logoutPortal() {
+async function logoutPortal(skipConfirm) {
+  if (!skipConfirm) {
+    const ok = await openAppConfirm({
+      title: 'Konfirmasi Keluar',
+      msg: 'Apakah Anda yakin ingin keluar dari Portal LAPKIN 2026?',
+      detail: WS_DIRTY
+        ? 'Perhatian: masih ada perubahan capaian yang belum disimpan di halaman Input & Evidence.'
+        : 'Sesi Anda akan diakhiri dan Anda perlu masuk kembali dengan Email serta PIN.',
+      confirmText: 'Ya, Keluar',
+      cancelText: 'Batal',
+      danger: true,
+    });
+    if (!ok) return;
+  }
+  WS_DIRTY = false;
   clearSessionLocal();
   STATE = null;
   document.getElementById('appShell').classList.add('hidden');
@@ -493,7 +520,7 @@ function logoutPortal() {
 }
 
 async function reloadData() {
-  if (!AUTH) return logoutPortal();
+  if (!AUTH) return logoutPortal(true);
   if (!(await guardUnsavedWorkspace())) return;
   showToast('Menyinkronkan data dengan Google Sheets...');
   try {
@@ -504,7 +531,7 @@ async function reloadData() {
     showToast('Data diperbarui.');
   } catch (err) {
     if (err.message.indexOf('Sesi') !== -1) {
-      logoutPortal();
+      logoutPortal(true);
       openAuthModal('LOGIN');
       setAuthFeedback('err', err.message);
     } else {
@@ -2922,19 +2949,60 @@ async function decideReq(email, nama, selectId, decision) {
   }
 }
 
+function setAddUserFeedback(type, msg) {
+  const box = document.getElementById('addUserFeedback');
+  if (!box) return;
+  if (!msg) {
+    box.className = 'hidden';
+    box.textContent = '';
+    return;
+  }
+  box.className = `alert ${type === 'ok' ? 'alert-ok' : 'alert-err'}`;
+  box.textContent = msg;
+}
+
 async function saveManualUser() {
-  const email = document.getElementById('addEmail').value.trim();
+  const email = document.getElementById('addEmail').value.trim().toLowerCase();
   const nama = document.getElementById('addNama').value.trim();
   const unit = document.getElementById('addUnit').value;
-  if (!email) return showToast('Email Gmail wajib diisi.', 4000);
-  showToast('Menyimpan operator...');
+  setAddUserFeedback('', '');
+  if (!email) {
+    setAddUserFeedback('err', 'Email Gmail wajib diisi.');
+    return showToast('Email Gmail wajib diisi.', 4000);
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setAddUserFeedback('err', 'Format email Gmail tidak valid.');
+    return showToast('Format email Gmail tidak valid.', 4000);
+  }
+
+  const existingUser = (STATE && STATE.users ? STATE.users : []).find(
+    (u) => String(u.email || '').trim().toLowerCase() === email
+  );
+  if (existingUser) {
+    const msg = `Email ${email} sudah terdaftar atas nama ${existingUser.nama} (${existingUser.unit}). Gunakan tombol Ubah Role pada Daftar Akun jika ingin memindahkan subbagian.`;
+    setAddUserFeedback('err', msg);
+    return showToast(msg, 5500);
+  }
+
+  const existingPending = (STATE && STATE.requests ? STATE.requests : []).find(
+    (r) => String(r.email || '').trim().toLowerCase() === email && String(r.status || '').toUpperCase() === 'PENDING'
+  );
+  if (existingPending) {
+    const msg = `Email ${email} sudah ada di antrean Persetujuan Request Akses (PENDING). Silakan klik Approve atau Tolak di kotak sebelah kiri.`;
+    setAddUserFeedback('err', msg);
+    return showToast(msg, 5500);
+  }
+
+  showToast('Menyimpan akun...');
   try {
-    const res = await apiCall('saveUserManual', { email: email, nama: nama || email, unit: unit });
+    const res = await apiCall('saveUserManual', { email: email, nama: nama || email, unit: unit, requireNew: true });
+    setAddUserFeedback('ok', res.message);
     showToast(res.message, 5000);
     document.getElementById('addEmail').value = '';
     document.getElementById('addNama').value = '';
     await reloadData();
   } catch (err) {
+    setAddUserFeedback('err', err.message);
     showToast('Gagal: ' + err.message, 5000);
   }
 }
