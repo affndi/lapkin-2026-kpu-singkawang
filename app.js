@@ -2813,27 +2813,49 @@ async function runInitDrive() {
 }
 
 function renderAdmin() {
+  const usrs = STATE.users || [];
+  const activeEmails = new Set(usrs.map((u) => String(u.email || '').trim().toLowerCase()));
   const reqs = STATE.requests || [];
-  document.getElementById('reqList').innerHTML = reqs.length
-    ? reqs.slice().reverse().map((r, i) => `
+  const allReqs = reqs.slice().reverse();
+  const pendingReqs = allReqs.filter((r) => String(r.status || '').toUpperCase() === 'PENDING');
+  const historyReqs = allReqs.filter((r) => String(r.status || '').toUpperCase() !== 'PENDING');
+
+  const pendingHtml = pendingReqs.length
+    ? pendingReqs.map((r, i) => `
       <div style="border-bottom:1px solid var(--border);padding:10px 0;">
         <div><strong>${esc(r.nama)}</strong> (${esc(r.email)}) ${statusBadge(r.status)}</div>
         <div class="muted">Diminta: ${esc(r.unit_diminta)} &bull; ${esc(r.keterangan || '-')} &bull; ${esc(r.timestamp)}</div>
-        ${String(r.status).toUpperCase() === 'PENDING' ? `
-          <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
-            <select id="appUnit_${i}" style="padding:4px 8px;">
-              ${['RENDATIN', 'TEKNIS', 'KUL', 'SDM', 'ADMIN'].map((u) =>
-                `<option value="${u}" ${u === String(r.unit_diminta).toUpperCase() ? 'selected' : ''}>${u}</option>`
-              ).join('')}
-            </select>
-            <button type="button" class="btn btn-ok btn-sm" onclick="decideReq('${escJs(r.email)}','${escJs(r.nama)}','appUnit_${i}','APPROVED')">Approve</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="decideReq('${escJs(r.email)}','${escJs(r.nama)}','appUnit_${i}','REJECTED')">Tolak</button>
-          </div>
-        ` : ''}
+        <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
+          <select id="appUnit_${i}" style="padding:4px 8px;">
+            ${['RENDATIN', 'TEKNIS', 'KUL', 'SDM', 'ADMIN'].map((u) =>
+              `<option value="${u}" ${u === String(r.unit_diminta).toUpperCase() ? 'selected' : ''}>${u}</option>`
+            ).join('')}
+          </select>
+          <button type="button" class="btn btn-ok btn-sm" onclick="decideReq('${escJs(r.email)}','${escJs(r.nama)}','appUnit_${i}','APPROVED')">Approve</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="decideReq('${escJs(r.email)}','${escJs(r.nama)}','appUnit_${i}','REJECTED')">Tolak</button>
+        </div>
       </div>`).join('')
-    : '<div class="muted">Belum ada permintaan akses masuk.</div>';
+    : '<div class="muted" style="padding:6px 0;">Tidak ada permintaan akses yang menunggu persetujuan.</div>';
 
-  const usrs = STATE.users || [];
+  const historyHtml = historyReqs.length
+    ? `<details style="margin-top:10px;border-top:1px dashed var(--border);padding-top:8px;">
+        <summary class="muted" style="cursor:pointer;font-size:12px;font-weight:500;">Riwayat permintaan sebelumnya (${historyReqs.length})</summary>
+        <div style="margin-top:6px;">
+          ${historyReqs.map((r) => {
+            const st = String(r.status || '').toUpperCase();
+            const isDeleted = st === 'APPROVED' && !activeEmails.has(String(r.email || '').trim().toLowerCase());
+            return `
+              <div style="border-bottom:1px solid var(--border);padding:8px 0;opacity:0.85;">
+                <div><strong>${esc(r.nama)}</strong> (${esc(r.email)}) ${statusBadge(isDeleted ? 'DIHAPUS' : st)}</div>
+                <div class="muted">Diminta: ${esc(r.unit_diminta)} &bull; ${esc(r.keterangan || '-')} &bull; ${esc(r.timestamp)}</div>
+              </div>`;
+          }).join('')}
+        </div>
+      </details>`
+    : '';
+
+  document.getElementById('reqList').innerHTML = pendingHtml + historyHtml;
+
   const me = String((STATE.user && STATE.user.email) || '').toLowerCase();
   document.getElementById('usersList').innerHTML = usrs.map((u, i) => {
     const emailNorm = String(u.email || '').toLowerCase();
