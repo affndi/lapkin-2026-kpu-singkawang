@@ -396,7 +396,9 @@ function renderLandingView() {
   if (navPk) navPk.href = pkUrl;
   if (cardPk) cardPk.href = pkUrl;
 
-  const rootId = (STATE && STATE.config && STATE.config.ROOT_DRIVE_FOLDER_ID) || (BOOT_INFO && BOOT_INFO.rootDriveId) || '';
+  const rootId = loggedIn
+    ? ((STATE && STATE.config && STATE.config.ROOT_DRIVE_FOLDER_ID) || (BOOT_INFO && BOOT_INFO.rootDriveId) || '')
+    : '';
   const navDrive = document.getElementById('navLandingDrive');
   const cardDriveWrap = document.getElementById('cardDriveWrap');
   if (rootId) {
@@ -3173,14 +3175,17 @@ function openPinModal(forceDefaultChange) {
   const closeBtn = document.getElementById('btnClosePinModal');
   const titleEl = document.getElementById('pinModalTitle');
 
+  const isAdminUser = !!(STATE && STATE.user && STATE.user.isAdmin);
   newEl.value = '';
   if (isForced) {
-    oldEl.value = '123456';
-    if (oldGroup) oldGroup.classList.add('hidden');
+    oldEl.value = isAdminUser ? '' : '123456';
+    if (oldGroup) oldGroup.classList.toggle('hidden', !isAdminUser);
     if (closeBtn) closeBtn.classList.add('hidden');
-    if (titleEl) titleEl.textContent = 'Wajib Ganti PIN Default (123456)';
+    if (titleEl) titleEl.textContent = isAdminUser ? 'Wajib Ganti PIN Admin' : 'Wajib Ganti PIN Default (123456)';
     if (alertEl) {
-      alertEl.innerHTML = '<div><strong>Keamanan Akun:</strong> Anda masih memakai PIN default (<code class="mono">123456</code>). Silakan buat PIN pribadi baru Anda sekarang.</div>';
+      alertEl.innerHTML = isAdminUser
+        ? '<div><strong>Keamanan Admin:</strong> Demi keamanan portal publik, akun Admin wajib mengganti PIN awal dengan PIN pribadi baru yang kuat.</div>'
+        : '<div><strong>Keamanan Akun:</strong> Anda masih memakai PIN default (<code class="mono">123456</code>). Silakan buat PIN pribadi baru Anda sekarang.</div>';
       alertEl.classList.remove('hidden');
     }
   } else {

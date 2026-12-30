@@ -1,0 +1,17 @@
+# Lindungi file sensitif agar tidak pernah ikut ter-commit ke repo publik
+*.gs
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.docx
+*.doc
+*.bat
+*.ps1
+*.py
+*.env
+*.log
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
